@@ -32,3 +32,9 @@ spring:
               uri: lb://ai-service
               predicates:
                 - Path=/api/ai/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
