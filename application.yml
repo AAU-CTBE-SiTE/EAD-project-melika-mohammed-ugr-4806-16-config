@@ -1,0 +1,8 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,refresh
+  tracing:
+    sampling:
+      probability: 1.0
