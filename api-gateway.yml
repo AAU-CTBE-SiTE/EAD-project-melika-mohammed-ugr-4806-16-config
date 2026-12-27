@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  reactor:
+    context-propagation: auto
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins: ${FRONTEND_ORIGIN:http://localhost:3000}
+                allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+                allowed-headers: Authorization,Content-Type
+          routes:
+            - id: auth-user-service
+              uri: lb://auth-user-service
+              predicates:
+                - Path=/api/auth/**,/api/users/**
+            - id: equb-service
+              uri: lb://equb-service
+              predicates:
+                - Path=/api/equbs/**
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/payments/**
+            - id: ai-service
+              uri: lb://ai-service
+              predicates:
+                - Path=/api/ai/**
