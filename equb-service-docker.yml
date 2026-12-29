@@ -1,0 +1,3 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://equb-db:5432/equb_db
