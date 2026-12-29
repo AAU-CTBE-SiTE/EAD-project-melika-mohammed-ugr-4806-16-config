@@ -15,4 +15,4 @@ app:
     secret: ${JWT_SECRET}
 
 equb:
-  max-members: 12
+  max-members: 15
