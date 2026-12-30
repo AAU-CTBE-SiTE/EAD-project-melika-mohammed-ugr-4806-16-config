@@ -6,3 +6,25 @@ management:
   tracing:
     sampling:
       probability: 1.0
+
+spring:
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connect-timeout: 2000
+            read-timeout: 5000
+    circuitbreaker:
+      resilience4j:
+        disable-time-limiter: true
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        wait-duration-in-open-state: 10s
+        ignore-exceptions: feign.FeignException$FeignClientException
