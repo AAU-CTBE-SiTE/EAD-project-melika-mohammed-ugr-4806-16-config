@@ -20,6 +20,7 @@ spring:
     circuitbreaker:
       resilience4j:
         disable-time-limiter: true
+        disable-thread-pool: true
 
 resilience4j:
   circuitbreaker:
