@@ -36,6 +36,34 @@ spring:
               uri: ${JAEGER_URL:http://localhost:16686}
               predicates:
                 - Path=/jaeger/**
+            - id: docs-auth
+              uri: lb://auth-user-service
+              predicates:
+                - Path=/docs/auth
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-equb
+              uri: lb://equb-service
+              predicates:
+                - Path=/docs/equb
+              filters:
+                - SetPath=/v3/api-docs
+            - id: docs-payment
+              uri: lb://payment-service
+              predicates:
+                - Path=/docs/payment
+              filters:
+                - SetPath=/v3/api-docs
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: auth-user-service
+        url: /docs/auth
+      - name: equb-service
+        url: /docs/equb
+      - name: payment-service
+        url: /docs/payment
 
 management:
   endpoints:
