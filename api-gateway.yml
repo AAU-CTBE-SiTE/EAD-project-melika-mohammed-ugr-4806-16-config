@@ -54,6 +54,12 @@ spring:
                 - Path=/docs/payment
               filters:
                 - SetPath=/v3/api-docs
+            - id: docs-ai
+              uri: lb://ai-service
+              predicates:
+                - Path=/docs/ai
+              filters:
+                - SetPath=/v3/api-docs
 
 springdoc:
   swagger-ui:
@@ -64,6 +70,8 @@ springdoc:
         url: /docs/equb
       - name: payment-service
         url: /docs/payment
+      - name: ai-service
+        url: /docs/ai
 
 management:
   endpoints:

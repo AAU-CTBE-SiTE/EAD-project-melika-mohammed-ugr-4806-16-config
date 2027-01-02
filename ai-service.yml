@@ -1,0 +1,22 @@
+server:
+  port: 8084
+
+spring:
+  ai:
+    ollama:
+      init:
+        pull-model-strategy: never
+      chat:
+        options:
+          model: ${AI_MODEL:qwen2.5:3b}
+          temperature: 0
+          num-ctx: 4096
+          keep-alive: 60m
+    retry:
+      max-attempts: 1
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  ai:
+    timeout-seconds: 120
